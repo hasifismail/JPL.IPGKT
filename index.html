@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Hari Kursus & Mata Kredit IPGK Tawau</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            color: #495057;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        .container {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #007bff;
+            margin-bottom: 5px;
+        }
+        p {
+            color: #6c757d;
+            margin-bottom: 25px;
+        }
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            padding: 12px;
+            width: 60%;
+            border: 1px solid #ced4da;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #007bff;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 0 8px 8px 0;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #results-container {
+            text-align: left;
+        }
+        .staff-info {
+            background: #e9f5ff;
+            padding: 20px;
+            border-left: 5px solid #007bff;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .staff-info h2 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+        .footer {
+            text-align: center; 
+            margin-top: 30px; 
+            font-size: 0.9em; 
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Analisis Hari Kursus & Mata Kredit IPGK Tawau</h1>
+        <p>Sila masukkan nama anda untuk melihat analisis hari kursus dan mata kredit SPLKPM.</p>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Masukkan nama...">
+            <button id="searchButton">Cari</button>
+        </div>
+        
+        <div id="results-container">
+            </div>
+    </div>
+    
+    <p class="footer">
+        Dikemaskini pada 30 September 2025 mengikut analisis SPLKPM
+    </p>
+    
+    <script>
+        // Data staf anda (sebahagian)
+        const staffData = [
+            { name: "HARIPIN BIN KAPING", totalDays: 449.77, splkpmCredits: 95 },
+            { name: "RICHEAL PHIL THIEN KIM HOW", totalDays: 101.92, splkpmCredits: 125 },
+            { name: "CHONG YAN SAN", totalDays: 76.33, splkpmCredits: 0 },
+            { name: "MARJORIE ELLIEN J ACHA", totalDays: 64.18, splkpmCredits: 0 },
+            { name: "CHIN YIN MIN", totalDays: 55.83, splkpmCredits: 79 },
+            { name: "NAZATUL AKMA BINTI MD NAJIB", totalDays: 54.57, splkpmCredits: 89 },
+            { name: "KAMALAM A/P PONNUDURAI @ ROSNAH BINTI ABDUL RAZAK", totalDays: 55.25, splkpmCredits: 59 },
+            { name: "ROSNAH BINTI JAMBA", totalDays: 52.25, splkpmCredits: 61 },
+            { name: "SAMSUDDIN BIN SULAIMAN", totalDays: 52.75, splkpmCredits: 75 },
+            { name: "YUSMAIL BIN JUSUP", totalDays: 49.75, splkpmCredits: 43 },
+	    { name: "NUR FARAH 'AIN BINTI CHE HASSAN", totalDays: 48.08, splkpmCredits: 75 },
+	    { name: "MOHD ALIZAN BIN ALIAS", totalDays: 44.67, splkpmCredits: 57 },
+            { name: "AGUSTINA BINTI ALO", totalDays: 42.33, splkpmCredits: 0 },
+	    { name: "ALMASIAH BINTI HASSAN", totalDays: 42.50, splkpmCredits: 57 },
+            { name: "FANDI BIN IBRAHIM", totalDays: 41.82, splkpmCredits: 55 },
+            { name: "SAFRI BIN HASSAN", totalDays: 41, splkpmCredits: 0 },
+            { name: "SITI NORFAUZIANA BINTI MOHD SAH", totalDays: 38.75, splkpmCredits: 51 },
+	    { name: "SHAHSHI DAVIEN THOMAS", totalDays: 37.92, splkpmCredits: 60 },
+            { name: "AMAN SHAH BIN SYED ALI", totalDays: 40.5, splkpmCredits: 72 },
+            { name: "JEFFERY BIN APDAL", totalDays: 33.83, splkpmCredits: 45 },
+	    { name: "NURUL HAMIZAH BINTI MOHAMAD", totalDays: 33.08, splkpmCredits: 66 },
+	    { name: "NORJANAH BINTI AMBO", totalDays: 32.42, splkpmCredits: 48 },
+	    { name: "HALIMATUS SAADIAH BINTI MAT", totalDays: 32.67, splkpmCredits: 55 },
+	    { name: "SITI FATIMAH BINTI ISHAK", totalDays: 32.25, splkpmCredits: 62 },
+ 	    { name: "MAHMUD BIN AHMAD", totalDays: 36.58, splkpmCredits: 60 },
+	    { name: "EMIR AMZAH BIN AHMAD", totalDays: 31.83, splkpmCredits: 0 },
+	    { name: "ARMAN BIN AB.SANI", totalDays: 32.22, splkpmCredits: 85 },
+	    { name: "ESTHER KWE CHOI LEAN", totalDays: 29.33, splkpmCredits: 54 },
+	    { name: "ROZANI BINTI AHMAD", totalDays: 31.25, splkpmCredits: 63 },
+	    { name: "TITI BINTI ABDUL RAZAK", totalDays: 29.08, splkpmCredits: 68 },
+	    { name: "NOORAZLIANAH BINTI SARAPAH", totalDays: 29.42, splkpmCredits: 0 },
+	    { name: "LATIFAH BINTI MONNAS", totalDays: 33.67, splkpmCredits: 79 },
+	    { name: "NOORYATIH BINTI AHMAD SHAH", totalDays: 27.33, splkpmCredits: 60 },
+	    { name: "JAMILAH BINTI AHMAD", totalDays: 31.58, splkpmCredits: 72 },
+            { name: "CHRISTINA SIM PEI PEI", totalDays: 32.42, splkpmCredits: 55 },
+	    { name: "JUMADIL BIN ALI", totalDays: 26.58, splkpmCredits: 0 },
+	    { name: "RAZIS BIN ROSLI", totalDays: 27.42, splkpmCredits: 42 },
+	    { name: "NENI BENDI BINTI BERNADUS @ AHMMAD", totalDays: 26.25, splkpmCredits: 0 },
+	    { name: "JONO BIN YUSUP", totalDays: 25.83, splkpmCredits: 45 },
+	    { name: "SURIANA BINTI HUSSIN", totalDays: 23.83, splkpmCredits: 0 },
+	    { name: "LIM FUI CHIEW @ GLORIEA LIM", totalDays: 24, splkpmCredits: 43 },
+	    { name: "MAD ROSLI BIN SARAAMU", totalDays: 25.5, splkpmCredits: 75 },
+	    { name: "ISWANDY BIN SELAMAT @ SELAMA", totalDays: 23, splkpmCredits: 50 },
+	    { name: "SOFFIAH BINTI SAINI", totalDays: 23.75, splkpmCredits: 0 },
+	    { name: "HAMLI BIN SALLEH @ KURONY", totalDays: 27.75, splkpmCredits: 0 },
+	    { name: "AHMADI BIN ABD WAHAB", totalDays: 24.5, splkpmCredits: 51 },
+	    { name: "JAMIAH BINTI BERAHIM", totalDays: 21.92, splkpmCredits: 0 },
+	    { name: "DG FATIMAH BINTI AWANG TAIB", totalDays: 21.42, splkpmCredits: 0 },
+	    { name: "SAHARUL BIN JUNIT", totalDays: 21.33, splkpmCredits: 0 },
+	    { name: "SARIYAWAN BIN SARIJO", totalDays: 21.25, splkpmCredits: 0 },
+	    { name: "ANISAH AZIAN BINTI MOHAMAD YUSUB", totalDays: 23.38, splkpmCredits: 73 },
+	    { name: "RAJUNAH BINTI RADIN", totalDays: 20.75, splkpmCredits: 43 },
+	    { name: "AMMAR WAZIEN BIN HAJUDIN", totalDays: 22.42, splkpmCredits: 53 },
+            { name: "NURUL FARHANA BINTI ABD. RAHMAN", totalDays: 20.33, splkpmCredits: 0 },
+	    { name: "ERMAWATI BINTI MUH AMIN", totalDays: 20.42, splkpmCredits: 0 },
+            { name: "JUSMAN BIN AMAN SETIA", totalDays: 20.67, splkpmCredits: 52 },
+	    { name: "FALAWANGI BIN LAHAMA", totalDays: 20.17, splkpmCredits: 43 },
+	    { name: "RIMI BINTI ABD AZIS", totalDays: 19.08, splkpmCredits: 0 },
+	    { name: "RAMLAN BIN MALA", totalDays: 19.67, splkpmCredits: 55 },
+	    { name: "NOORFARAHJIFAH BINTI JIKIRUN", totalDays: 18.58, splkpmCredits: 0 },
+ 	    { name: "ROSLEY BIN HYNDIKA", totalDays: 18.42, splkpmCredits: 0 },
+	    { name: "ERNA BINTI SINRING", totalDays: 18.5, splkpmCredits: 50 },
+	    { name: "MAZANIA BIN KASIMIN", totalDays: 18.17, splkpmCredits: 61 },
+	    { name: "SHARIFA BINTI SAMSUDIN", totalDays: 22.92, splkpmCredits: 70 },
+	    { name: "YUSLY SALLEH", totalDays: 18.25, splkpmCredits: 0 },
+	    { name: "UMIAH AQILAH BINTI ABD LASAH", totalDays: 20.97, splkpmCredits: 0 },
+	    { name: "MOHD HASHIM BIN ABU", totalDays: 22.42, splkpmCredits: 52 },
+	    { name: "KAMARUDDIN BIN JAINUDIN", totalDays: 18.67, splkpmCredits: 42 },
+	    { name: "SAINUDDIN BIN MARSUKI", totalDays: 17.92, splkpmCredits: 0 },
+	    { name: "RIO AMRI BIN AHMAD", totalDays: 18.33, splkpmCredits: 62 },
+            { name: "SITI SUFINA BINTI KUIMIN", totalDays: 19.67, splkpmCredits: 0 },
+	    { name: "MULIYATI BINTI TIMBANG", totalDays: 18.25, splkpmCredits: 50 },
+	    { name: "AMINAH BINTI PUYONG", totalDays: 20.67, splkpmCredits: 45 },
+	    { name: "FLORA HON BINTI CLAUDIUS", totalDays: 17.25, splkpmCredits: 42 },
+	    { name: "DZAQUAN ANG BINTI DZAQOFF", totalDays: 19, splkpmCredits: 55 },
+	    { name: "NAJAMUDDIN BIN BACHORA", totalDays: 18.48, splkpmCredits: 87 },
+	    { name: "MANDAPI BIN PITENG", totalDays: 16.33, splkpmCredits: 0 },
+	    { name: "HASLINDA BINTI ELLY", totalDays: 16.25, splkpmCredits: 0 },
+	    { name: "NORAZME BIN SARAPAH", totalDays: 17, splkpmCredits: 0 },
+            { name: "MUHAMMAD IDRIS BIN MUSA", totalDays: 17.92, splkpmCredits: 0 },
+	    { name: "JAMRI BIN ABDUL", totalDays: 16.75, splkpmCredits: 0 },
+	    { name: "HAJARAH BINTI MUHARAM", totalDays: 20.42, splkpmCredits: 53 },
+	    { name: "JURAIKHA BINTI TAHIR", totalDays: 16.92, splkpmCredits: 0 },
+	    { name: "WAN AZMI BIN WAN OMAR", totalDays: 15.83, splkpmCredits: 45 },
+	    { name: "ISMAIL BIN HUSIN", totalDays: 16.58, splkpmCredits: 53 },
+	    { name: "MOHD.JAID BIN BURIN", totalDays: 18.5, splkpmCredits: 46 },
+	    { name: "NOR AISHAH BINTI AB RAHMAN", totalDays: 14.5, splkpmCredits: 0 },
+	    { name: "DZUL FIKAR BIN AWANG ANAK", totalDays: 15.67, splkpmCredits: 52 },
+	    { name: "SHAHRUL AZRIN BIN AYUB", totalDays: 14.08, splkpmCredits: 0 },
+            { name: "AGGENES TONA BINTI ANTONIUS", totalDays: 14.42, splkpmCredits: 48 },
+	    { name: "HAMZAH BIN HIDAYAT", totalDays: 13.58, splkpmCredits: 0 },
+	    { name: "SUHAILA BINTI HARUN", totalDays: 13.42, splkpmCredits: 0 },
+	    { name: "SHUHADA NABILA BINTI MOHD HASSAN", totalDays: 14.17, splkpmCredits: 0 },
+	    { name: "SIRIANTI BINTI ABDUL LAHIL", totalDays: 13, splkpmCredits: 0 },
+	    { name: "AHMAD BIN ABDUL RAHIM", totalDays: 12.67, splkpmCredits: 0 },
+	    { name: "JAMIL BIN DAHIRIN", totalDays: 13, splkpmCredits: 0 },
+	    { name: "ELFIANLY BIN ZAKARIA", totalDays: 12.67, splkpmCredits: 0 },
+	    { name: "JULIAT BINTI NORSIRAT", totalDays: 12.58, splkpmCredits: 0 },
+	    { name: "DARMAN SHAH BIN ABDUL", totalDays: 12.58, splkpmCredits: 0 },
+	    { name: "NUR FARAHIN BINTI MOHAMAD", totalDays: 11.83, splkpmCredits: 0 },
+	    { name: "MOHD SHAHBUDIN BIN CHE NAWI", totalDays: 13, splkpmCredits: 48 },
+	    { name: "MOHD HANAFIAH BIN AHMAD", totalDays: 11.83, splkpmCredits: 0 },
+	    { name: "MAISARAH BINTI MOHAMED DIAH", totalDays: 11.67, splkpmCredits: 0 },
+	    { name: "MOHD SHAHRIL NIZAM BIN MOHAMED DIAH", totalDays: 11.83, splkpmCredits: 0 },
+	    { name: "SAMIAH BINTI BARAK", totalDays: 11.58, splkpmCredits: 0 },
+	    { name: "SYAM INDERA B SURATMAN", totalDays: 11.33, splkpmCredits: 0 },
+	    { name: "HALIZA BINTI HACHO", totalDays: 13.33, splkpmCredits: 0 },
+  	    { name: "SITTI AMANAH BINTI NURUN", totalDays: 13, splkpmCredits: 0 },
+ 	    { name: "MOHD AIZAM BIN AZIS", totalDays: 10.83, splkpmCredits: 0 },
+            { name: "MUHAMMAD HASIF BIN ISMAIL", totalDays: 12.64, splkpmCredits: 60 },
+  	    { name: "MOHD NAZMI BIN DESA", totalDays: 10.75, splkpmCredits: 44 },
+            { name: "SEMINAR BIN SUNARI", totalDays: 14.67, splkpmCredits: 30 },
+            { name: "MHD YUSOF BIN ZAKARIA", totalDays: 9.92, splkpmCredits: 46 },
+            { name: "MUHAMAD FAZLI B. AWG KECHIK", totalDays: 9.58, splkpmCredits: 0 },
+            { name: "SAHRIN BIN DISING", totalDays: 10.42, splkpmCredits: 0 },
+            { name: "RAY ALLEN MATHIUS", totalDays: 9.17, splkpmCredits: 0 },
+	    { name: "MOHD ASRI BIN ISPAL", totalDays: 10.42, splkpmCredits: 66 },
+	    { name: "FAZLAN BIN IBNURAJI", totalDays: 8.17, splkpmCredits: 0 },
+	    { name: "ABDUL HAMID BIN ABDUL RAHIM", totalDays: 10.17, splkpmCredits: 54 },
+	    { name: "SURIANSAH BIN SUDIN", totalDays: 10.5, splkpmCredits: 44 },
+        ];
+
+        const searchInput = document.getElementById("searchInput");
+        const searchButton = document.getElementById("searchButton");
+        const resultsContainer = document.getElementById("results-container");
+
+        searchButton.addEventListener("click", performSearch);
+        
+        searchInput.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                performSearch();
+            }
+        });
+
+        function performSearch() {
+            const searchTerm = searchInput.value.toUpperCase(); 
+            const foundStaff = staffData.filter(staff => staff.name.toUpperCase().includes(searchTerm));
+            displayResults(foundStaff);
+        }
+
+        function displayResults(staffList) {
+            resultsContainer.innerHTML = "";
+            
+            if (staffList.length === 0) {
+                resultsContainer.innerHTML = "<p>Nama tidak dijumpai. Sila cuba kata kunci lain.</p>";
+                return;
+            }
+            
+            staffList.forEach(staff => {
+                const staffDiv = document.createElement("div");
+                staffDiv.className = "staff-info";
+                staffDiv.innerHTML = `
+                    <h2>${staff.name}</h2>
+                    <p><strong>Jumlah Hari Kursus:</strong> ${staff.totalDays} hari</p>
+                    <p><strong>Mata Kredit SPLKPM:</strong> ${staff.splkpmCredits} mata</p>
+                `;
+                resultsContainer.appendChild(staffDiv);
+            });
+        }
+    </script>
+</body>
+</html>
